@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Счётчик (onclick)</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: linear-gradient(135deg, #3a1c71, #d76d77);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      font-family: Arial, sans-serif;
+    }
+    .counter-box {
+      width: 220px;
+      padding: 30px;
+      text-align: center;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      font-size: 48px;
+      font-weight: bold;
+      color: #222;
+      background: #e53935;
+      transition: background 0.3s ease;
+    }
+    .buttons { display: flex; gap: 30px; }
+    button {
+      padding: 15px 40px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: linear-gradient(45deg, #ff9a9e, #fecfef);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    }
+    button:hover:not(:disabled) { transform: scale(1.05); }
+    button:disabled { cursor: default; opacity: 0.4; background: #ccc; }
+    .warning-box {
+      min-height: 30px;
+      padding: 10px 25px;
+      font-size: 18px;
+      color: #fff;
+      visibility: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="counter-box" id="result">0</div>
+
+  <div class="buttons">
+    <button id="minusBtn" onclick="change(-1)">Минус</button>
+    <button id="plusBtn" onclick="change(1)">Плюс</button>
+  </div>
+
+  <div class="warning-box" id="warning"></div>
+
+  <script>
+    const resultBox = document.getElementById('result');
+    const plusBtn = document.getElementById('plusBtn');
+    const minusBtn = document.getElementById('minusBtn');
+    const warningBox = document.getElementById('warning');
+
+    let counter = 0;
+
+    function change(delta) {
+      counter += delta;
+      update();
+    }
+
+    function update() {
+      resultBox.textContent = counter;
+
+      if (counter > 0) {
+        resultBox.style.background = '#fdd835';
+      } else if (counter < 0) {
+        resultBox.style.background = '#43a047';
+      } else {
+        resultBox.style.background = '#e53935';
+      }
+
+      plusBtn.disabled = counter === 10;
+      minusBtn.disabled = counter === -10;
+
+      if (counter === 10 || counter === -10) {
+        warningBox.textContent = 'Вы достигли экстремального значения';
+        warningBox.style.visibility = 'visible';
+      } else {
+        warningBox.style.visibility = 'hidden';
+      }
+    }
+
+    update();
+  </script>
+</body>
+</html>
